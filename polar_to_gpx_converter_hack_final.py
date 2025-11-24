@@ -6,16 +6,16 @@ import os
 import unidecode
 
 # Directory to convert
-DIRECTORY_IN = '.\\polar-user-data-export\\'
+DIRECTORY_IN = '../polar-user-data-export_b41df74c-1208-457a-acf3-975cb6448191'
 file_list = os.listdir(DIRECTORY_IN)
 
 # Directory to write to
-DIRECTORY_OUT = '.\\converted_polar-user-data-export\\'
+DIRECTORY_OUT = '../polar_flow_export'
 if not os.path.exists(DIRECTORY_OUT): os.mkdir(DIRECTORY_OUT)
 
 # Resample gps track to include only every nth point (n = integer).
 # Leave resample_number = 1 to include the whole track.
-resample_number = 10
+resample_number = 1
 
 for file in file_list:
    if not file.startswith('training-session'): continue # Export .zip contains files other than training sessions.
@@ -26,6 +26,9 @@ for file in file_list:
    json_file = json.load(open(file_path_in,'rb'))
    
    # Get relevant data
+   if not len(json_file['exercises']) > 0:
+      print('No exercise data in file. Continuing to next file...')
+      continue
    exercise = json_file['exercises'][0]
    if not 'sport' in exercise.keys(): sport = 'NOT_DEFINED'
    else: sport = exercise['sport']
